@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciencias Naturales 6° – Lección 9: Enfermedades Infecciosas</title>
+<style>
+  :root {
+    --orange: #db6015;
+    --yellow: #f7be00;
+    --darkblue: #244b5a;
+    --brick: #993921;
+    --lightblue: #f0f8ff;
+    --white: #ffffff;
+    --shadow: 0 4px 20px rgba(36,75,90,0.15);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--lightblue);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .presentation {
+    width: 100%;
+    max-width: 900px;
+    height: 100vh;
+    max-height: 600px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    position: relative;
+    flex-direction: column;
+  }
+  .slide.active { display: flex; }
+
+  /* HEADER */
+  .slide-header {
+    background: var(--darkblue);
+    padding: 10px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    flex-shrink: 0;
+  }
+  .slide-header .brand {
+    color: var(--yellow);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .slide-header .slide-info {
+    color: rgba(255,255,255,0.7);
+    font-size: 11px;
+  }
+
+  /* BODY */
+  .slide-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 60px;
+    display: flex;
+    flex-direction: column;
+  }
+  .slide-body::-webkit-scrollbar { width: 4px; }
+  .slide-body::-webkit-scrollbar-track { background: transparent; }
+  .slide-body::-webkit-scrollbar-thumb { background: #c0d0d8; border-radius: 4px; }
+
+  /* FOOTER */
+  .slide-footer {
+    background: var(--darkblue);
+    padding: 8px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 42px;
+    flex-shrink: 0;
+  }
+  .slide-dots { display: flex; gap: 6px; }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  .dot.active { background: var(--yellow); }
+
+  /* ARROWS */
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: white;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 12px rgba(219,96,21,0.4);
+    transition: background 0.2s, transform 0.15s;
+    z-index: 10;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .arrow:hover { background: var(--brick); transform: translateY(-50%) scale(1.08); }
+  .arrow:active { transform: translateY(-50%) scale(0.95); }
+  .arrow-left { left: 6px; }
+  .arrow-right { right: 6px; }
+  .arrow.hidden { opacity: 0.2; pointer-events: none; }
+
+  /* TYPOGRAPHY */
+  h1 { font-size: 28px; color: var(--darkblue); font-weight: 800; line-height: 1.2; }
+  h2 { font-size: 20px; color: var(--darkblue); font-weight: 700; margin-bottom: 14px; }
+  h3 { font-size: 16px; color: var(--brick); font-weight: 700; margin-bottom: 6px; }
+  p { font-size: 14px; color: #333; line-height: 1.6; }
+
+  /* COVER SLIDE */
+  .cover-bg {
+    background: linear-gradient(135deg, var(--darkblue) 0%, #1a3a47 100%);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 60px;
+    gap: 16px;
+  }
+  .cover-badge {
+    background: var(--orange);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+  }
+  .cover-title { color: white; font-size: 32px; font-weight: 800; line-height: 1.2; }
+  .cover-subtitle { color: var(--yellow); font-size: 16px; font-weight: 600; }
+  .cover-icon { font-size: 70px; }
+  .cover-message {
+    background: rgba(247,190,0,0.15);
+    border: 1px solid rgba(247,190,0,0.3);
+    border-radius: 12px;
+    padding: 12px 20px;
+    color: rgba(255,255,255,0.9);
+    font-size: 13px;
+    max-width: 500px;
+  }
+
+  /* SECTION TAG */
+  .section-tag {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .section-tag.yellow { background: var(--yellow); color: var(--darkblue); }
+  .section-tag.brick { background: var(--brick); }
+  .section-tag.blue { background: var(--darkblue); }
+
+  /* OBJECTIVE CARDS */
+  .obj-card {
+    background: white;
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: 0 2px 10px rgba(36,75,90,0.08);
+    margin-bottom: 12px;
+    border-left: 4px solid var(--orange);
+  }
+  .obj-number {
+    background: var(--orange);
+    color: white;
+    font-weight: 800;
+    font-size: 16px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .obj-text { font-size: 14px; color: var(--darkblue); font-weight: 500; line-height: 1.5; }
+
+  /* QUESTION CARDS */
+  .question-card {
+    background: white;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(36,75,90,0.08);
+    display: flex; align-items: center; gap: 14px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .question-card:active { transform: scale(0.99); }
+  .question-icon { font-size: 28px; }
+  .question-text { font-size: 14px; color: var(--darkblue); font-weight: 500; }
+  .question-card .answer-text {
+    display: none; font-size: 12px; color: #555; margin-top: 6px; line-height: 1.5;
+    border-top: 1px solid #eee; padding-top: 6px;
+  }
+  .question-card.open .answer-text { display: block; }
+  .question-card.open { background: #fff8f0; border-left: 4px solid var(--orange); }
+
+  /* VOCAB CARDS */
+  .vocab-grid { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+  .vocab-card {
+    background: white;
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 10px rgba(36,75,90,0.08);
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .vocab-icon { font-size: 32px; flex-shrink: 0; }
+  .vocab-word { font-size: 15px; font-weight: 800; color: var(--orange); margin-bottom: 4px; }
+  .vocab-def { font-size: 13px; color: #555; line-height: 1.5; }
+
+  /* CONTENT BLOCKS */
+  .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
+  .content-card {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 2px 10px rgba(36,75,90,0.08);
+    text-align: center;
+  }
+  .content-card .icon { font-size: 36px; margin-bottom: 8px; }
+  .content-card h3 { color: var(--orange); font-size: 14px; margin-bottom: 6px; }
+  .content-card p { font-size: 12px; color: #555; line-height: 1.5; }
+
+  .info-box {
+    background: linear-gradient(135deg, var(--darkblue), #1a3a47);
+    border-radius: 14px;
+    padding: 18px 20px;
+    color: white;
+    margin-bottom: 12px;
+  }
+  .info-box h3 { color: var(--yellow); font-size: 15px; margin-bottom: 8px; }
+  .info-box p { font-size: 13px; color: rgba(255,255,255,0.9); line-height: 1.6; }
+
+  .agent-list { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .agent-item {
+    background: white;
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 8px rgba(36,75,90,0.08);
+    border-left: 4px solid var(--yellow);
+  }
+  .agent-icon { font-size: 28px; }
+  .agent-name { font-size: 14px; font-weight: 700; color: var(--darkblue); }
+  .agent-func { font-size: 12px; color: #666; margin-top: 2px; }
+
+  /* EXPLORATION */
+  .explore-container {
+    background: linear-gradient(135deg, #e8f4f8, var(--lightblue));
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+  }
+  .agent-diagram {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+    box-shadow: 0 2px 10px rgba(36,75,90,0.08);
+  }
+  .organ-btn {
+    background: var(--lightblue);
+    border: 2px solid var(--darkblue);
+    border-radius: 10px;
+    padding: 10px 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .organ-btn:hover, .organ-btn.active { background: var(--darkblue); }
+  .organ-btn:hover .organ-label, .organ-btn.active .organ-label { color: white; }
+  .organ-btn .organ-icon { font-size: 24px; display: block; margin-bottom: 4px; }
+  .organ-label { font-size: 11px; color: var(--darkblue); font-weight: 600; transition: color 0.2s; }
+  .explore-info {
+    background: var(--darkblue);
+    color: white;
+    border-radius: 12px;
+    padding: 14px 18px;
+    width: 100%;
+    min-height: 60px;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+  }
+  .explore-info .info-title { color: var(--yellow); font-weight: 700; margin-bottom: 4px; font-size: 14px; }
+
+  /* QUIZ / ACTIVITIES */
+  .quiz-container { display: flex; flex-direction: column; gap: 14px; }
+  .quiz-question { font-size: 15px; font-weight: 700; color: var(--darkblue); margin-bottom: 10px; line-height: 1.4; }
+  .option-btn {
+    width: 100%;
+    background: white;
+    border: 2px solid #dce8ee;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--darkblue);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    font-family: inherit;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .option-btn:hover { border-color: var(--orange); background: #fff8f0; }
+  .option-btn.correct { background: #d4f8d4; border-color: #3cb371; color: #1a5e1a; }
+  .option-btn.wrong { background: #ffd4d4; border-color: #e05555; color: #7a1a1a; }
+  .opt-letter {
+    background: var(--darkblue);
+    color: white;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12px;
+    flex-shrink: 0;
+  }
+  .option-btn.correct .opt-letter { background: #3cb371; }
+  .option-btn.wrong .opt-letter { background: #e05555; }
+
+  .feedback-msg {
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    display: none;
+  }
+  .feedback-msg.show { display: block; }
+  .feedback-msg.success { background: #d4f8d4; color: #1a5e1a; }
+  .feedback-msg.error { background: #ffd4d4; color: #7a1a1a; }
+  .retry-btn {
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+    margin-top: 6px;
+    font-family: inherit;
+    transition: background 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .retry-btn.show { display: inline-block; }
+  .retry-btn:hover { background: var(--brick); }
+
+  /* GAME */
+  .game-container { display: flex; flex-direction: column; gap: 12px; }
+  .match-item {
+    background: white;
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 2px 8px rgba(36,75,90,0.08);
+    border: 2px solid transparent;
+  }
+  .match-question { font-size: 13px; font-weight: 600; color: var(--darkblue); margin-bottom: 8px; }
+  .match-options { display: flex; flex-wrap: wrap; gap: 6px; }
+  .match-opt {
+    background: var(--lightblue);
+    border: 2px solid #c5dde6;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    color: var(--darkblue);
+    font-weight: 600;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .match-opt:hover { border-color: var(--orange); background: #fff8f0; }
+  .match-opt.correct { background: #d4f8d4; border-color: #3cb371; color: #1a5e1a; }
+  .match-opt.wrong { background: #ffd4d4; border-color: #e05555; color: #7a1a1a; }
+
+  /* SCENARIO */
+  .scenario-box {
+    background: linear-gradient(135deg, #fff8e6, #fffbf0);
+    border: 2px solid var(--yellow);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .scenario-box h3 { color: var(--brick); font-size: 14px; margin-bottom: 8px; }
+  .scenario-box p { font-size: 13px; color: #444; line-height: 1.6; }
+  .scenario-icon { font-size: 40px; text-align: center; margin-bottom: 10px; }
+
+  /* REVIEW */
+  .review-container { display: flex; flex-direction: column; gap: 10px; }
+  .review-q { font-size: 14px; font-weight: 700; color: var(--darkblue); margin-bottom: 8px; }
+  .tf-btns { display: flex; gap: 8px; }
+  .tf-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #dce8ee;
+    background: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    color: var(--darkblue);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tf-btn:hover { border-color: var(--orange); }
+  .tf-btn.correct { background: #d4f8d4; border-color: #3cb371; color: #1a5e1a; }
+  .tf-btn.wrong { background: #ffd4d4; border-color: #e05555; color: #7a1a1a; }
+
+  /* METACOGNITION */
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .meta-card {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 2px 10px rgba(36,75,90,0.08);
+    text-align: center;
+  }
+  .meta-card .meta-icon { font-size: 32px; margin-bottom: 8px; }
+  .meta-card h3 { color: var(--darkblue); font-size: 13px; margin-bottom: 8px; }
+  .meta-select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 2px solid #dce8ee;
+    font-size: 12px;
+    font-family: inherit;
+    color: var(--darkblue);
+    background: var(--lightblue);
+    cursor: pointer;
+  }
+
+  /* CLOSURE */
+  .closure-bg {
+    background: linear-gradient(135deg, var(--darkblue) 0%, #1a3a47 100%);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 60px;
+    gap: 16px;
+  }
+  .closure-seal {
+    width: 100px; height: 100px;
+    background: linear-gradient(135deg, var(--yellow), #e6a800);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+    box-shadow: 0 6px 24px rgba(247,190,0,0.4);
+  }
+  .closure-title { color: white; font-size: 26px; font-weight: 800; }
+  .closure-sub { color: var(--yellow); font-size: 15px; font-weight: 600; }
+  .closure-message { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 14px 20px; color: rgba(255,255,255,0.9); font-size: 13px; max-width: 480px; line-height: 1.6; }
+  .stars { font-size: 28px; letter-spacing: 4px; }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap {
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    position: absolute;
+    top: 52px;
+    left: 0; right: 0;
+    z-index: 5;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--yellow);
+    transition: width 0.4s ease;
+  }
+
+  /* TRANSMISSION CARDS */
+  .trans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .trans-card {
+    background: white;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 2px 8px rgba(36,75,90,0.08);
+    border-left: 4px solid var(--orange);
+  }
+  .trans-card .tc-icon { font-size: 26px; margin-bottom: 4px; }
+  .trans-card h3 { font-size: 13px; color: var(--darkblue); margin-bottom: 4px; }
+  .trans-card p { font-size: 11px; color: #555; line-height: 1.5; }
+  .trans-card.blue { border-left-color: var(--darkblue); }
+  .trans-card.yellow { border-left-color: var(--yellow); }
+  .trans-card.red { border-left-color: var(--brick); }
+
+  /* PREVENTION LIST */
+  .prev-item {
+    background: white;
+    border-radius: 12px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(36,75,90,0.08);
+    margin-bottom: 8px;
+  }
+  .prev-icon { font-size: 24px; flex-shrink: 0; }
+  .prev-item h3 { font-size: 13px; color: var(--darkblue); margin-bottom: 2px; }
+  .prev-item p { font-size: 11px; color: #666; }
+
+  @media (max-width: 600px) {
+    .slide-body { padding: 16px 20px; }
+    .slide-header, .slide-footer { padding-left: 20px; padding-right: 20px; }
+    h1 { font-size: 22px; }
+    h2 { font-size: 18px; }
+    .content-grid, .trans-grid { grid-template-columns: 1fr; }
+    .meta-grid { grid-template-columns: 1fr; }
+    .agent-diagram { grid-template-columns: repeat(2,1fr); }
+    .cover-title { font-size: 24px; }
+    .arrow { width: 36px; height: 36px; font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="presentation">
+
+  <!-- ARROW LEFT -->
+  <button class="arrow arrow-left hidden" id="arrowLeft" onclick="changeSlide(-1)" aria-label="Anterior">&#8592;</button>
+
+  <!-- ============================================================ -->
+  <!-- SLIDE 1: PORTADA -->
+  <!-- ============================================================ -->
+  <div class="slide active" id="slide-1">
+    <div class="slide-header">
+      <span class="brand">Escolaris</span>
+      <span class="slide-info">Ciencias Naturales · 6° Primaria</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+    <div class="cover-bg">
+      <span class="cover-badge">Lección 9</span>
+      <div class="cover-icon">🦠</div>
+      <div class="cover-title">Enfermedades Infecciosas</div>
+      <div class="cover-subtitle">Ciencias Naturales · 6° Primaria</div>
+      <div class="cover-message">
+        🌟 ¡Hoy aprenderás a cuidar tu salud y la de quienes te rodean! Prepárate para convertirte en un experto en prevención.
+      </div>
+    </div>
+    <div class="slide-footer"><div class="slide-dots" id="dots"></div></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SLIDE 2: OBJETIVOS -->
+  <!-- ============================================================ -->
+  <div class="slide" id="slide-2">
+    <div class="slide-header">
+      <span class="brand">Escolaris</span>
+      <span class="slide-info">Lección 9 · Objetivos</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+    <div class="slide-body">
+      <span class="section-tag">¿Qué aprenderás hoy?</span>
+      <h2>Objetivos de Aprendizaje</h2>
+      <div class="obj-card">
+        <div class="obj-number">1</div>
+        <div class="obj-text">Identificar qué son los virus, las bacterias, los hongos y los parásitos, y cómo causan enfermedades.</div>
+      </div>
+      <div class="obj-card" style="border-left-color: var(--yellow);">
+        <div class="obj-number" style="background: var(--yellow); color: var(--darkblue);">2</div>
+        <div class="obj-text">Comprender cómo se transmiten las enfermedades infecciosas y qué medidas podemos tomar para evitarlas.</div>
+      </div>
+      <div class="obj-card" style="border-left-color: var(--brick);">
+        <div class="obj-number" style="background: var(--brick);">3</div>
+        <div class="obj-text">Aplicar lo aprendido a situaciones cotidianas para cuidar tu salud y la de tu comunidad.</div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="slide-dots" id="dots"></div></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SLIDE 3: ACTIVACIÓN DE CONOCIMIENTOS -->
+  <!-- ============================================================ -->
+  <div class="slide" id="slide-3">
+    <div class="slide-header">
+      <span class="brand">Escolaris</span>
+      <span class="slide-info">Lección 9 · Conocimientos previos</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+    <div class="slide-body">
+      <span class="section-tag yellow">¡Activa tu mente!</span>
+      <h2>¿Qué sabes ya?</h2>
+      <p style="margin-bottom:14px; color:#555;">Reflexiona sobre estas preguntas antes de comenzar:</p>
+      <div class="question-card" onclick="toggleReflect(this)">
+        <div class="question-icon">🤔</div>
+        <div>
+          <div class="question-text">¿Alguna vez te has enfermado de gripe o de un resfriado?</div>
+          <div class="answer-text">La gripe y el resfriado son enfermedades infecciosas muy comunes causadas por virus. ¡Seguro ya has tenido contacto con ellas!</div>
+        </div>
+      </div>
+      <div class="question-card" onclick="toggleReflect(this)">
+        <div class="question-icon">💭</div>
+        <div>
+          <div class="question-text">¿Sabes por qué los doctores nos piden lavarnos las manos?</div>
+          <div class="answer-text">Lavarse las manos elimina gérmenes que pueden entrar a nuestro cuerpo y causarnos enfermedades. ¡Es una de las mejores formas de prevención!</div>
+        </div>
+      </div>
+      <div class="question-card" onclick="toggleReflect(this)">
+        <div class="question-icon">💉</div>
+        <div>
+          <div class="question-text">¿Has recibido alguna vacuna? ¿Sabes para qué sirven?</div>
+          <div class="answer-text">Las vacunas entrenan a nuestro sistema inmunológico para que reconozca y combata ciertos gérmenes antes de que nos enfermen.</div>
+        </div>
+      </div>
+      <p style="font-size:12px; color:#888; margin-top:8px;">👆 Toca cada tarjeta para reflexionar</p>
+    </div>
+    <div class="slide-footer"><div class="slide-dots" id="dots"></div></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SLIDE 4: PALABRAS CLAVE -->
+  <!-- ============================================================ -->
+  <div class="slide" id="slide-4">
+    <div class="slide-header">
+      <span class="brand">Escolaris</span>
+      <span class="slide-info">Lección 9 · Palabras clave</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+    <div class="slide-body">
+      <span class="section-tag brick">Vocabulario esencial</span>
+      <h2>Palabras Clave</h2>
+      <div class="vocab-grid">
+        <div class="vocab-card">
+          <div class="vocab-icon">🦠</div>
+          <div>
+            <div class="vocab-word">Agente infeccioso</div>
+            <div class="vocab-def">Organismo microscópico capaz de causar una enfermedad, como virus, bacterias, hongos o parásitos.</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-icon">🔄</div>
+          <div>
+            <div class="vocab-word">Transmisión</div>
+            <div class="vocab-def">La forma en que un agente infeccioso pasa de una persona enferma a otra sana.</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-icon">🛡️</div>
+          <div>
+            <div class="vocab-word">Prevención</div>
+            <div class="vocab-def">Conjunto de acciones que realizamos para evitar enfermarnos, como la higiene y la vacunación.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="slide-dots" id="dots"></div></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SLIDE 5: CONTENIDO – ¿QUÉ SON? -->
+  <!-- ============================================================ -->
+  <div class="slide" id="slide-5">
+    <div class="slide-header">
+      <span class="brand">Escolaris</span>
+      <span class="slide-info">Lección 9 · Contenido 1</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+    <div class="slide-body">
+      <span class="section-tag">Contenido</span>
+      <h2>¿Qué son las enfermedades infecciosas?</h2>
+      <div class="info-box">
+        <h3>🦠 Enfermedades causadas por microorganismos</h3>
+        <p>Las <strong>enfermedades infecciosas</strong> son aquellas causadas por <strong>microorganismos</strong> (seres vivos muy pequeños que no podemos ver a simple vista) que entran a nuestro cuerpo y lo dañan. Estos microorganismos se llaman <strong>agentes infecciosos</strong> o <strong>patógenos</strong>.</p>
+      </div>
+      <div class="content-grid">
+        <div class="content-card">
+          <div class="icon">🔬</div>
+          <h3>Son microscópicos</h3>
+          <p>Los agentes infecciosos son tan pequeños que solo pueden verse con un microscopio.</p>
+        </div>
+        <div class="content-card">
+          <div class="icon">🛡️</div>
+          <h3>Nuestro cuerpo se defiende</h3>
+          <p>El sistema inmunológico es nuestro ejército de defensa que nos protege cada día.</p>
+        </div>
+        <div class="content-card">
+          <div class="icon">✅</div>
+          <h3>No todos son malos</h3>
+          <p>Muchas bacterias son beneficiosas y nos ayudan, por ejemplo, en la digestión de alimentos.</p>
+        </div>
+        <div class="content-card">
+          <div class="icon">⚠️</div>
+          <h3>Solo algunos enferman</h3>
+          <p>De los millones de microorganismos que existen, solo algunos son capaces de causar enfermedades.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="slide-dots" id="dots"></div></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SLIDE 6: CONTENIDO – TIPOS DE AGENTES -->
+  <!-- ============================================================ -->
+  <div class="slide" id="slide-6">
+    <div class="slide-header">
+      <span class="brand">Escolaris</span>
+      <span class="slide-info">Lección 9 · Contenido 2</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+    <div class="slide-body">
+      <span class="section-tag">Contenido</span>
+      <h2>Tipos de Agentes Infecciosos</h2>
+      <div class="agent-list">
+        <div class="agent-item">
+          <div class="agent-icon">🟣</div>
+          <div>
+            <div class="agent-name">Virus</div>
+            <div class="agent-func">Son los más pequeños. Necesitan entrar a nuestras células para reproducirse. Causan gripe, dengue, varicela y COVID-19.</div>
+          </div>
+        </div>
+        <div class="agent-item" style="border-left-color: var(--orange);">
+          <div class="agent-icon">🟢</div>
+          <div>
+            <div class="agent-name">Bacterias</div>
+            <div class="agent-func">Son organismos de una sola célula. Causan amigdalitis, tuberculosis e infecciones urinarias. Se combaten con antibióticos.</div>
+          </div>
+        </div>
+        <div class="agent-item" style="border-left-color: var(--brick);">
+          <div class="agent-icon">🟤</div>
+          <div>
+            <div class="agent-name">Hongos</div>
+            <div class="agent-func">Causan infecciones en la piel, las uñas y otras partes del cuerpo. Ejemplo: pie de atleta y candidiasis. Se combaten con antimicóticos.</div>
+          </div>
+        </div>
+        <div class="agent-item" style="border-left-color: var(--darkblue);">
+          <div class="agent-icon">🔴</div>
+          <div>
+            <div class="agent-name">Parásitos</div>
+            <div class="agent-func">Viven dentro o sobre otro ser vivo y se alimentan de él. Ejemplo: lombrices intestinales, piojos y el parásito que causa la malaria.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="slide-dots" id="dots"></div></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SLIDE 7: CONTENIDO – VÍAS DE TRANSMISIÓN -->
+  <!-- ============================================================ -->
+  <div class="slide" id="slide-7">
+    <div class="slide-header">
+      <span class="brand">Escolaris</span>
+      <span class="slide-info">Lección 9 · Contenido 3</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+    <div class="slide-body">
+      <span class="section-tag">Contenido</span>
+      <h2>¿Cómo se transmiten?</h2>
+      <p style="margin-bottom:10px; color:#555;">Los agentes infecciosos pasan de una persona a otra de distintas formas:</p>
+      <div class="trans-grid">
+        <div class="trans-card">
+          <div class="tc-icon">💨</div>
+          <h3>Vía respiratoria</h3>
+          <p>Al toser, estornudar o hablar. Ej: gripe, COVID-19, tuberculosis.</p>
+        </div>
+        <div class="trans-card blue">
+          <div class="tc-icon">🤝</div>
+          <h3>Contacto directo</h3>
+          <p>Al tocar a una persona infectada o sus objetos. Ej: varicela, conjuntivitis, hongos en la piel.</p>
+        </div>
+        <div class="trans-card yellow">
+          <div class="tc-icon">🍽️</div>
+          <h3>Vía digestiva</h3>
+          <p>Alimentos o agua contaminados. Ej: salmonelosis, cólera, parásitos intestinales.</p>
+        </div>
+        <div class="trans-card red">
+          <div class="tc-icon">🦟</div>
+          <h3>Por vectores</h3>
+          <p>Picaduras de mosquitos o garrapatas. Ej: dengue, malaria, enfermedad de Chagas.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="slide-dots" id="dots"></div></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SLIDE 8: CONTENIDO – PREVENCIÓN -->
+  <!-- ============================================================ -->
+  <div class="slide" id="slide-8">
+    <div class="slide-header">
+      <span class="brand">Escolaris</span>
+      <span class="slide-info">Lección 9 · Contenido 4</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+    <div class="slide-body">
+      <span class="section-tag">Contenido</span>
+      <h2>¿Cómo prevenir enfermedades infecciosas?</h2>
+      <div class="prev-item">
+        <span class="prev-icon">🧼</span>
+        <div><h3>Lavado de manos frecuente</h3><p>Con agua y jabón, al menos 20 segundos. La forma más efectiva y sencilla de prevención.</p></div>
+      </div>
+      <div class="prev-item">
+        <span class="prev-icon">💉</span>
+        <div><h3>Vacunación</h3><p>Las vacunas preparan al sistema inmunológico para combatir enfermedades específicas.</p></div>
+      </div>
+      <div class="prev-item">
+        <span class="prev-icon">🍎</span>
+        <div><h3>Higiene alimentaria</h3><p>Lavar frutas y verduras, cocinar bien los alimentos y beber agua limpia o purificada.</p></div>
+      </div>
+      <div class="prev-item">
+        <span class="prev-icon">🏠</span>
+        <div><h3>Higiene del entorno</h3><p>Casa limpia, sin agua estancada (mosquitos) y espacios ventilados.</p></div>
+      </div>
+      <div class="prev-item">
+        <span class="prev-icon">😷</span>
+        <div><h3>Cubrirse al toser o estornudar</h3><p>Usar el antebrazo o un pañuelo desechable para no esparcir gérmenes.</p></div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="slide-dots" id="dots"></div></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SLIDE 9: EXPLORACIÓN VISUAL -->
+  <!-- ============================================================ -->
+  <div class="slide" id="slide-9">
+    <div class="slide-header">
+      <span class="brand">Escolaris</span>
+      <span class="slide-info">Lección 9 · Exploración</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+    <div class="slide-body" style="padding-top: 14px;">
+      <span class="section-tag yellow">¡Haz clic para explorar!</span>
+      <h2 style="margin-bottom: 10px;">Conoce a los agentes infecciosos a fondo</h2>
+      <div class="explore-container">
+        <div class="agent-diagram">
+          <button class="organ-btn" onclick="exploreAgent('virus')">
+            <span class="organ-icon">🟣</span>
+            <span class="organ-label">Virus</span>
+          </button>
+          <button class="organ-btn" onclick="exploreAgent('bacteria')">
+            <span class="organ-icon">🟢</span>
+            <span class="organ-label">Bacterias</span>
+          </button>
+          <button class="organ-btn" onclick="exploreAgent('hongo')">
+            <span class="organ-icon">🟤</span>
+            <span class="organ-label">Hongos</span>
+          </button>
+          <button class="organ-btn" onclick="exploreAgent('parasito')">
+            <span class="organ-icon">🔴</span>
+            <span class="organ-label">Parásitos</span>
+          </button>
+        </div>
+        <div class="explore-info" id="exploreInfo">
+          <div style="color:rgba(255,255,255,0.6); font-size:13px;">👆 Toca un agente infeccioso para descubrir más sobre él</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="slide-dots" id="dots"></div></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SLIDE 10: ACTIVIDAD DE COMPRENSIÓN -->
+  <!-- ============================================================ -->
+  <div class="slide" id="slide-10">
+    <div class="slide-header">
+      <span class="brand">Escolaris</span>
+      <span class="slide-info">Lección 9 · Actividad 1</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+    <div class="slide-body">
+      <span class="section-tag">Comprensión</span>
+      <h2>Actividad: Selección Múltiple</h2>
+      <div class="quiz-container">
+        <div id="q1-block">
+          <div class="quiz-question">1. ¿Qué tipo de agente infeccioso necesita entrar a una célula para reproducirse?</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <button class="option-btn" onclick="checkAnswer(this, false, 'q1')"><span class="opt-letter">A</span>Bacteria</button>
+            <button class="option-btn" onclick="checkAnswer(this, true, 'q1')"><span class="opt-letter">B</span>Virus</button>
+            <button class="option-btn" onclick="checkAnswer(this, false, 'q1')"><span class="opt-letter">C</span>Hongo</button>
+            <button class="option-btn" onclick="checkAnswer(this, false, 'q1')"><span class="opt-letter">D</span>Parásito</button>
+          </div>
+          <div class="feedback-msg" id="q1-fb"></div>
+          <button class="retry-btn" id="q1-retry" onclick="retryQ('q1')">🔄 Intentar nuevamente</button>
+        </div>
+        <div id="q2-block">
+          <div class="quiz-question">2. ¿Cuál es la forma más sencilla y efectiva de prevenir enfermedades infecciosas?</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <button class="option-btn" onclick="checkAnswer(this, false, 'q2')"><span class="opt-letter">A</span>Tomar jugos naturales</button>
+            <button class="option-btn" onclick="checkAnswer(this, true, 'q2')"><span class="opt-letter">B</span>Lavarse las manos con agua y jabón</button>
+            <button class="option-btn" onclick="checkAnswer(this, false, 'q2')"><span class="opt-letter">C</span>Hacer ejercicio todos los días</button>
+          </div>
+          <div class="feedback-msg" id="q2-fb"></div>
+          <button class="retry-btn" id="q2-retry" onclick="retryQ('q2')">🔄 Intentar nuevamente</button>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="slide-dots" id="dots"></div></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SLIDE 11: JUEGO EDUCATIVO – CLASIFICA -->
+  <!-- ============================================================ -->
+  <div class="slide" id="slide-11">
+    <div class="slide-header">
+      <span class="brand">Escolaris</span>
+      <span class="slide-info">Lección 9 · Juego</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+    <div class="slide-body">
+      <span class="section-tag yellow">¡Juego educativo!</span>
+      <h2>🎯 Clasifica: ¿Qué agente causa la enfermedad?</h2>
+      <p style="font-size:13px; color:#666; margin-bottom:14px;">Toca el agente correcto para cada enfermedad:</p>
+      <div class="game-container">
+        <div class="match-item" id="m1">
+          <div class="match-question">🤒 Gripe (influenza)</div>
+          <div class="match-options">
+            <button class="match-opt" onclick="matchAnswer(this, 'm1', true)">🟣 Virus</button>
+            <button class="match-opt" onclick="matchAnswer(this, 'm1', false)">🟢 Bacteria</button>
+            <button class="match-opt" onclick="matchAnswer(this, 'm1', false)">🟤 Hongo</button>
+            <button class="match-opt" onclick="matchAnswer(this, 'm1', false)">🔴 Parásito</button>
+          </div>
+          <div class="feedback-msg" id="m1-fb"></div>
+          <button class="retry-btn" id="m1-retry" onclick="retryMatch('m1')">🔄 Intentar nuevamente</button>
+        </div>
+        <div class="match-item" id="m2">
+          <div class="match-question">🦶 Pie de atleta</div>
+          <div class="match-options">
+            <button class="match-opt" onclick="matchAnswer(this, 'm2', false)">🟣 Virus</button>
+            <button class="match-opt" onclick="matchAnswer(this, 'm2', false)">🟢 Bacteria</button>
+            <button class="match-opt" onclick="matchAnswer(this, 'm2', true)">🟤 Hongo</button>
+            <button class="match-opt" onclick="matchAnswer(this, 'm2', false)">🔴 Parásito</button>
+          </div>
+          <div class="feedback-msg" id="m2-fb"></div>
+          <button class="retry-btn" id="m2-retry" onclick="retryMatch('m2')">🔄 Intentar nuevamente</button>
+        </div>
+        <div class="match-item" id="m3">
+          <div class="match-question">🦟 Malaria</div>
+          <div class="match-options">
+            <button class="match-opt" onclick="matchAnswer(this, 'm3', false)">🟣 Virus</button>
+            <button class="match-opt" onclick="matchAnswer(this, 'm3', false)">🟢 Bacteria</button>
+            <button class="match-opt" onclick="matchAnswer(this, 'm3', false)">🟤 Hongo</button>
+            <button class="match-opt" onclick="matchAnswer(this, 'm3', true)">🔴 Parásito</button>
+          </div>
+          <div class="feedback-msg" id="m3-fb"></div>
+          <button class="retry-btn" id="m3-retry" onclick="retryMatch('m3')">🔄 Intentar nuevamente</button>
+        </div>
+        <div class="match-item" id="m4">
+          <div class="match-question">🤕 Amigdalitis bacteriana</div>
+          <div class="match-options">
+            <button class="match-opt" onclick="matchAnswer(this, 'm4', false)">🟣 Virus</button>
+            <button class="match-opt" onclick="matchAnswer(this, 'm4', true)">🟢 Bacteria</button>
+            <button class="match-opt" onclick="matchAnswer(this, 'm4', false)">🟤 Hongo</button>
+            <button class="match-opt" onclick="matchAnswer(this, 'm4', false)">🔴 Parásito</button>
+          </div>
+          <div class="feedback-msg" id="m4-fb"></div>
+          <button class="retry-btn" id="m4-retry" onclick="retryMatch('m4')">🔄 Intentar nuevamente</button>
+        </div>
+        <div class="match-item" id="m5">
+          <div class="match-question">🐛 Lombrices intestinales</div>
+          <div class="match-options">
+            <button class="match-opt" onclick="matchAnswer(this, 'm5', false)">🟣 Virus</button>
+            <button class="match-opt" onclick="matchAnswer(this, 'm5', false)">🟢 Bacteria</button>
+            <button class="match-opt" onclick="matchAnswer(this, 'm5', false)">🟤 Hongo</button>
+            <button class="match-opt" onclick="matchAnswer(this, 'm5', true)">🔴 Parásito</button>
+          </div>
+          <div class="feedback-msg" id="m5-fb"></div>
+          <button class="retry-btn" id="m5-retry" onclick="retryMatch('m5')">🔄 Intentar nuevamente</button>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="slide-dots" id="dots"></div></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SLIDE 12: APLICACIÓN PRÁCTICA -->
+  <!-- ============================================================ -->
+  <div class="slide" id="slide-12">
+    <div class="slide-header">
+      <span class="brand">Escolaris</span>
+      <span class="slide-info">Lección 9 · Aplicación</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+    <div class="slide-body">
+      <span class="section-tag brick">Aplicación práctica</span>
+      <h2>Situación de la vida real</h2>
+      <div class="scenario-box">
+        <div class="scenario-icon">🏘️</div>
+        <h3>📖 El caso de tu comunidad</h3>
+        <p>En tu comunidad ha habido varios casos de <strong>dengue</strong>. Tu vecino te pregunta: <em>"¿Qué puedo hacer para que mi familia no se enferme?"</em></p>
+      </div>
+      <div class="quiz-container">
+        <div class="quiz-question">¿Cuál es la medida MÁS importante para prevenir el dengue?</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <button class="option-btn" onclick="checkAnswer(this, true, 'app1')"><span class="opt-letter">A</span>Eliminar recipientes con agua estancada donde se reproducen los mosquitos</button>
+          <button class="option-btn" onclick="checkAnswer(this, false, 'app1')"><span class="opt-letter">B</span>Tomar antibióticos como prevención</button>
+          <button class="option-btn" onclick="checkAnswer(this, false, 'app1')"><span class="opt-letter">C</span>Comer muchas frutas y verduras</button>
+        </div>
+        <div class="feedback-msg" id="app1-fb"></div>
+        <button class="retry-btn" id="app1-retry" onclick="retryQ('app1')">🔄 Intentar nuevamente</button>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="slide-dots" id="dots"></div></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SLIDE 13: REPASO FINAL -->
+  <!-- ============================================================ -->
+  <div class="slide" id="slide-13">
+    <div class="slide-header">
+      <span class="brand">Escolaris</span>
+      <span class="slide-info">Lección 9 · Repaso</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+    <div class="slide-body">
+      <span class="section-tag blue">Repaso final</span>
+      <h2>✅ Verdadero o Falso</h2>
+      <p style="font-size:13px; color:#666; margin-bottom:12px;">Toca V (Verdadero) o F (Falso) para cada afirmación:</p>
+      <div class="review-container">
+        <div>
+          <div class="review-q">1. Los antibióticos sirven para curar infecciones causadas por virus.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" onclick="tfAnswer(this, false, 'tf1')">V – Verdadero</button>
+            <button class="tf-btn" onclick="tfAnswer(this, true, 'tf1')">F – Falso</button>
+          </div>
+          <div class="feedback-msg" id="tf1-fb"></div>
+          <button class="retry-btn" id="tf1-retry" onclick="retryTF('tf1')">🔄 Intentar nuevamente</button>
+        </div>
+        <div>
+          <div class="review-q">2. El dengue se transmite por la picadura de un mosquito infectado.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" onclick="tfAnswer(this, true, 'tf2')">V – Verdadero</button>
+            <button class="tf-btn" onclick="tfAnswer(this, false, 'tf2')">F – Falso</button>
+          </div>
+          <div class="feedback-msg" id="tf2-fb"></div>
+          <button class="retry-btn" id="tf2-retry" onclick="retryTF('tf2')">🔄 Intentar nuevamente</button>
+        </div>
+        <div>
+          <div class="review-q">3. Lavarse las manos con agua y jabón ayuda a prevenir muchas enfermedades infecciosas.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" onclick="tfAnswer(this, true, 'tf3')">V – Verdadero</button>
+            <button class="tf-btn" onclick="tfAnswer(this, false, 'tf3')">F – Falso</button>
+          </div>
+          <div class="feedback-msg" id="tf3-fb"></div>
+          <button class="retry-btn" id="tf3-retry" onclick="retryTF('tf3')">🔄 Intentar nuevamente</button>
+        </div>
+        <div>
+          <div class="review-q">4. Todos los microorganismos que existen causan enfermedades.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" onclick="tfAnswer(this, false, 'tf4')">V – Verdadero</button>
+            <button class="tf-btn" onclick="tfAnswer(this, true, 'tf4')">F – Falso</button>
+          </div>
+          <div class="feedback-msg" id="tf4-fb"></div>
+          <button class="retry-btn" id="tf4-retry" onclick="retryTF('tf4')">🔄 Intentar nuevamente</button>
+        </div>
+        <div>
+          <div class="review-q">5. Las vacunas preparan a nuestro sistema inmunológico para combatir enfermedades.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" onclick="tfAnswer(this, true, 'tf5')">V – Verdadero</button>
+            <button class="tf-btn" onclick="tfAnswer(this, false, 'tf5')">F – Falso</button>
+          </div>
+          <div class="feedback-msg" id="tf5-fb"></div>
+          <button class="retry-btn" id="tf5-retry" onclick="retryTF('tf5')">🔄 Intentar nuevamente</button>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="slide-dots" id="dots"></div></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SLIDE 14: METACOGNICIÓN -->
+  <!-- ============================================================ -->
+  <div class="slide" id="slide-14">
+    <div class="slide-header">
+      <span class="brand">Escolaris</span>
+      <span class="slide-info">Lección 9 · Reflexión</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+    <div class="slide-body">
+      <span class="section-tag yellow">Reflexión personal</span>
+      <h2>🤔 ¿Qué aprendí hoy?</h2>
+      <p style="font-size:13px; color:#666; margin-bottom:14px;">Toca cada tarjeta y elige tu respuesta:</p>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <div class="meta-icon">💡</div>
+          <h3>Lo más importante que aprendí fue...</h3>
+          <select class="meta-select" onchange="metaSelect(this)">
+            <option value="">Elige una opción</option>
+            <option>Los tipos de agentes infecciosos</option>
+            <option>Cómo se transmiten las enfermedades</option>
+            <option>Las formas de prevención</option>
+            <option>Que no todos los microorganismos son malos</option>
+          </select>
+        </div>
+        <div class="meta-card">
+          <div class="meta-icon">🌟</div>
+          <h3>Esta lección me pareció...</h3>
+          <select class="meta-select" onchange="metaSelect(this)">
+            <option value="">Elige una opción</option>
+            <option>Muy fácil 😄</option>
+            <option>Un poco difícil 🤔</option>
+            <option>Difícil pero lo entendí 💪</option>
+            <option>Interesante y nueva 🎉</option>
+          </select>
+        </div>
+        <div class="meta-card">
+          <div class="meta-icon">❓</div>
+          <h3>Todavía tengo dudas sobre...</h3>
+          <select class="meta-select" onchange="metaSelect(this)">
+            <option value="">Elige una opción</option>
+            <option>La diferencia entre virus y bacterias</option>
+            <option>Cómo funcionan las vacunas</option>
+            <option>Qué son los vectores</option>
+            <option>No tengo dudas 😊</option>
+          </select>
+        </div>
+        <div class="meta-card">
+          <div class="meta-icon">🔗</div>
+          <h3>Esto lo puedo relacionar con...</h3>
+          <select class="meta-select" onchange="metaSelect(this)">
+            <option value="">Elige una opción</option>
+            <option>Mi propia salud diaria</option>
+            <option>Las vacunas que he recibido</option>
+            <option>Cuando me enfermé de gripe</option>
+            <option>La higiene en mi casa</option>
+          </select>
+        </div>
+      </div>
+      <div id="meta-msg" style="margin-top:12px; background:#d4f8d4; border-radius:10px; padding:10px 14px; color:#1a5e1a; font-size:13px; font-weight:600; display:none;">
+        ✅ ¡Excelente reflexión! Pensar sobre lo que aprendiste te ayuda a recordarlo mejor.
+      </div>
+    </div>
+    <div class="slide-footer"><div class="slide-dots" id="dots"></div></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SLIDE 15: CIERRE Y RECONOCIMIENTO -->
+  <!-- ============================================================ -->
+  <div class="slide" id="slide-15">
+    <div class="slide-header">
+      <span class="brand">Escolaris</span>
+      <span class="slide-info">Lección 9 · Cierre</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+    <div class="closure-bg">
+      <div class="closure-seal">🏆</div>
+      <div class="stars">⭐⭐⭐</div>
+      <div class="closure-title">¡Lo lograste!</div>
+      <div class="closure-sub">Completaste la Lección 9 – Enfermedades Infecciosas</div>
+      <div class="closure-message">
+        Ahora sabes qué son los agentes infecciosos, cómo se transmiten las enfermedades y, lo más importante, cómo prevenirlas. ¡Comparte lo que aprendiste con tu familia y cuida tu salud! 🛡️✨
+      </div>
+      <div style="background: rgba(247,190,0,0.2); border-radius: 12px; padding: 10px 20px; color: var(--yellow); font-size: 13px; font-weight: 600;">
+        🎓 Escolaris · Ciencias Naturales 6° · Lección 9
+      </div>
+    </div>
+    <div class="slide-footer"><div class="slide-dots" id="dots"></div></div>
+  </div>
+
+  <!-- ARROW RIGHT -->
+  <button class="arrow arrow-right" id="arrowRight" onclick="changeSlide(1)" aria-label="Siguiente">&#8594;</button>
+
+</div>
+
+<script>
+  const TOTAL_SLIDES = 15;
+  let current = 1;
+
+  function initDots() {
+    document.querySelectorAll('.slide-dots').forEach(container => {
+      container.innerHTML = '';
+      for (let i = 1; i <= TOTAL_SLIDES; i++) {
+        const d = document.createElement('div');
+        d.className = 'dot' + (i === current ? ' active' : '');
+        d.onclick = () => goTo(i);
+        container.appendChild(d);
+      }
+    });
+  }
+
+  function updateProgress() {
+    const pct = ((current - 1) / (TOTAL_SLIDES - 1)) * 100;
+    document.querySelectorAll('.progress-bar-fill').forEach(el => el.style.width = pct + '%');
+  }
+
+  function goTo(n) {
+    document.getElementById('slide-' + current).classList.remove('active');
+    current = n;
+    document.getElementById('slide-' + current).classList.add('active');
+    document.getElementById('arrowLeft').classList.toggle('hidden', current === 1);
+    document.getElementById('arrowRight').classList.toggle('hidden', current === TOTAL_SLIDES);
+    initDots();
+    updateProgress();
+  }
+
+  function changeSlide(dir) {
+    const next = current + dir;
+    if (next >= 1 && next <= TOTAL_SLIDES) goTo(next);
+  }
+
+  // Keyboard nav
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') changeSlide(1);
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+  });
+
+  // Touch swipe
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive:true});
+  document.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 50) { diff > 0 ? changeSlide(1) : changeSlide(-1); }
+  }, {passive:true});
+
+  // Reflect toggle
+  function toggleReflect(card) {
+    card.classList.toggle('open');
+  }
+
+  // Explore agents
+  const agentData = {
+    virus: { title: '🟣 Virus', text: '<strong>Tamaño:</strong> Nanómetros (los más pequeños).<br><strong>Cómo actúan:</strong> Invaden nuestras células y las usan para reproducirse.<br><strong>Enfermedades:</strong> Gripe, dengue, varicela, COVID-19, sarampión.<br><strong>Tratamiento:</strong> Reposo, antivirales en algunos casos. ¡Las vacunas son la mejor defensa!' },
+    bacteria: { title: '🟢 Bacterias', text: '<strong>Tamaño:</strong> Micrómetros (más grandes que los virus).<br><strong>Cómo actúan:</strong> Se multiplican rápidamente y producen toxinas.<br><strong>Enfermedades:</strong> Amigdalitis, tuberculosis, infecciones de oído.<br><strong>Tratamiento:</strong> Antibióticos recetados por un médico. ¡Nunca te automediques!' },
+    hongo: { title: '🟤 Hongos', text: '<strong>Tamaño:</strong> Algunos microscópicos, otros visibles.<br><strong>Cómo actúan:</strong> Crecen en ambientes húmedos y cálidos del cuerpo.<br><strong>Enfermedades:</strong> Pie de atleta, tiña, candidiasis.<br><strong>Tratamiento:</strong> Medicamentos antimicóticos y buena higiene (secar bien la piel).' },
+    parasito: { title: '🔴 Parásitos', text: '<strong>Tamaño:</strong> Muy variado; algunos microscópicos, otros grandes.<br><strong>Cómo actúan:</strong> Viven dentro o sobre nuestro cuerpo y se alimentan de él.<br><strong>Enfermedades:</strong> Lombrices intestinales, piojos, malaria.<br><strong>Tratamiento:</strong> Medicamentos antiparasitarios y medidas de higiene.' }
+  };
+  function exploreAgent(id) {
+    document.querySelectorAll('.organ-btn').forEach(b => b.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+    const d = agentData[id];
+    document.getElementById('exploreInfo').innerHTML = `<div class="info-title">${d.title}</div><div>${d.text}</div>`;
+  }
+
+  // Multiple choice
+  function checkAnswer(btn, isCorrect, qId) {
+    const allBtns = btn.parentElement.querySelectorAll('.option-btn');
+    allBtns.forEach(b => b.disabled = true);
+    const fb = document.getElementById(qId + '-fb');
+    const retry = document.getElementById(qId + '-retry');
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.className = 'feedback-msg show success';
+      const msgs = {
+        q1: '✅ ¡Correcto! Los virus necesitan invadir las células de nuestro cuerpo para poder reproducirse.',
+        q2: '✅ ¡Excelente! Lavarse las manos con agua y jabón es la medida más efectiva y accesible.',
+        app1: '✅ ¡Muy bien! Eliminar el agua estancada evita que los mosquitos Aedes aegypti se reproduzcan.'
+      };
+      fb.textContent = msgs[qId] || '✅ ¡Correcto! Muy bien hecho.';
+    } else {
+      btn.classList.add('wrong');
+      fb.className = 'feedback-msg show error';
+      const errorMsgs = {
+        q1: '❌ Incorrecto. Solo los virus necesitan entrar a una célula para multiplicarse. ¡Intenta de nuevo!',
+        q2: '❌ No es correcto. Piensa: ¿cuál es la acción más sencilla que podemos hacer todos los días?',
+        app1: '❌ Incorrecto. El dengue se transmite por mosquitos, así que la prevención debe atacar a los mosquitos.'
+      };
+      fb.textContent = errorMsgs[qId] || '❌ No es correcto. Revisa el contenido e inténtalo nuevamente.';
+      retry.classList.add('show');
+    }
+  }
+
+  function retryQ(qId) {
+    const fb = document.getElementById(qId + '-fb');
+    const retry = document.getElementById(qId + '-retry');
+    const block = document.getElementById(qId + '-block') || fb.parentElement;
+    const allBtns = block.querySelectorAll('.option-btn');
+    allBtns.forEach(b => { b.disabled = false; b.classList.remove('correct','wrong'); });
+    fb.className = 'feedback-msg';
+    retry.classList.remove('show');
+  }
+
+  // Match game (classify)
+  function matchAnswer(btn, mId, isCorrect) {
+    const container = document.getElementById(mId);
+    const allBtns = container.querySelectorAll('.match-opt');
+    allBtns.forEach(b => b.disabled = true);
+    const fb = document.getElementById(mId + '-fb');
+    const retry = document.getElementById(mId + '-retry');
+    const correctMsgs = {
+      m1: '✅ ¡Correcto! La gripe es causada por el virus de la influenza.',
+      m2: '✅ ¡Excelente! El pie de atleta es causado por hongos que crecen en ambientes húmedos.',
+      m3: '✅ ¡Muy bien! La malaria es causada por un parásito transmitido por mosquitos.',
+      m4: '✅ ¡Correcto! La amigdalitis bacteriana se trata con antibióticos.',
+      m5: '✅ ¡Excelente! Las lombrices son parásitos que viven en los intestinos.'
+    };
+    const wrongMsgs = {
+      m1: '❌ No es ese agente. La gripe la causa un virus. ¡Intenta de nuevo!',
+      m2: '❌ Incorrecto. Piensa: ¿qué tipo de microorganismo crece en lugares húmedos?',
+      m3: '❌ Incorrecto. La malaria la causa un organismo que vive dentro del cuerpo.',
+      m4: '❌ La pista está en el nombre: amigdalitis "bacteriana". ¡Inténtalo!',
+      m5: '❌ Las lombrices viven dentro del cuerpo y se alimentan de él. ¡Intenta otra vez!'
+    };
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.className = 'feedback-msg show success';
+      fb.textContent = correctMsgs[mId];
+      container.style.borderColor = '#3cb371';
+    } else {
+      btn.classList.add('wrong');
+      fb.className = 'feedback-msg show error';
+      fb.textContent = wrongMsgs[mId];
+      retry.classList.add('show');
+    }
+  }
+
+  function retryMatch(mId) {
+    const container = document.getElementById(mId);
+    container.querySelectorAll('.match-opt').forEach(b => { b.disabled = false; b.classList.remove('correct','wrong'); });
+    document.getElementById(mId + '-fb').className = 'feedback-msg';
+    document.getElementById(mId + '-retry').classList.remove('show');
+    container.style.borderColor = 'transparent';
+  }
+
+  // True/False
+  function tfAnswer(btn, isCorrect, tfId) {
+    const row = btn.parentElement;
+    row.querySelectorAll('.tf-btn').forEach(b => b.disabled = true);
+    const fb = document.getElementById(tfId + '-fb');
+    const retry = document.getElementById(tfId + '-retry');
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.className = 'feedback-msg show success';
+      const msgs = {
+        tf1: '✅ ¡Correcto! Los antibióticos solo funcionan contra bacterias, NO contra virus.',
+        tf2: '✅ ¡Correcto! El dengue se transmite por la picadura del mosquito Aedes aegypti.',
+        tf3: '✅ ¡Correcto! El lavado de manos es una de las medidas de prevención más efectivas.',
+        tf4: '✅ ¡Correcto! No todos los microorganismos son malos. Muchos son beneficiosos para nuestro cuerpo.',
+        tf5: '✅ ¡Correcto! Las vacunas "entrenan" a nuestro sistema inmunológico para reconocer y combatir enfermedades.'
+      };
+      fb.textContent = msgs[tfId];
+    } else {
+      btn.classList.add('wrong');
+      fb.className = 'feedback-msg show error';
+      const errorMsgs = {
+        tf1: '❌ Falso. Los antibióticos combaten bacterias, no virus. Para los virus existen antivirales o vacunas.',
+        tf2: '❌ Verdadero. El dengue sí se transmite por la picadura de un mosquito infectado.',
+        tf3: '❌ Verdadero. Lavarse las manos sí ayuda muchísimo a prevenir enfermedades.',
+        tf4: '❌ Falso. Muchos microorganismos, como las bacterias de nuestra flora intestinal, son beneficiosos.',
+        tf5: '❌ Verdadero. Las vacunas sí preparan a nuestro sistema inmunológico para defendernos.'
+      };
+      fb.textContent = errorMsgs[tfId];
+      retry.classList.add('show');
+    }
+  }
+
+  function retryTF(tfId) {
+    const fb = document.getElementById(tfId + '-fb');
+    const retry = document.getElementById(tfId + '-retry');
+    fb.parentElement.querySelector('.tf-btns').querySelectorAll('.tf-btn').forEach(b => { b.disabled = false; b.classList.remove('correct','wrong'); });
+    fb.className = 'feedback-msg';
+    retry.classList.remove('show');
+  }
+
+  // Metacognition
+  let metaCount = 0;
+  function metaSelect(sel) {
+    if (sel.value) {
+      sel.style.background = '#d4f8d4';
+      sel.style.borderColor = '#3cb371';
+      metaCount++;
+      if (metaCount >= 2) document.getElementById('meta-msg').style.display = 'block';
+    }
+  }
+
+  // Init
+  initDots();
+  updateProgress();
+</script>
+</body>
+</html>
